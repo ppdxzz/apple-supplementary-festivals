@@ -2,7 +2,6 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//ppdxzz//apple-supplementary-festivals//ZH
 CALSCALE:GREGORIAN
-METHOD:PUBLISH
 X-WR-CALNAME:苹果补充节日
 BEGIN:VEVENT
 UID:valentines-day@apple-supplementary-festivals.ppdxzz.github.io
