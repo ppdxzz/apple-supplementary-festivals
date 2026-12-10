@@ -48,14 +48,17 @@ https://ppdxzz.github.io/apple-supplementary-festivals/festivals.ics
 | 寒衣节 | 农历十月初一 | 2026-11-09 | 2050-11-14 | 25 次 |
 | 下元节 | 农历十月十五 | 2026-11-23 | 2050-11-28 | 25 次 |
 
-#### 农历与寒食节数据来源与口径
+#### 农历与寒食节数据来源、生成口径与 Apple 日历兼容说明
 - **覆盖区间**：公历 `2026-01-01` 至 `2050-12-31`。
 - **数据来源**：[香港天文台公历与农历对照表](https://www.hko.gov.hk/sc/gts/time/conversion.htm)（逐年文本对照表 `https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T{YYYY}c.txt`）。
 - **取日口径**：
   - 农历节日均取**常规月**，遇同名闰月跳过（例如跳过 2042 闰二月初二、2031/2050 闰三月初三、2044 闰七月十五）；
   - 年初承接上一年末的农历月份，公历同一年内若两次落入目标农历日则完整保留（如 2041 年腊八节为 2041-01-10 与 2041-12-30）；
-  - 寒食节按当年对照表中的「清明」节气日期减 1 个自然日确定；
-  - 上述 10 项各使用 1 个固定 `UID` 的 `VEVENT`，首次日期写入 `DTSTART;VALUE=DATE`，后续日期按升序逐行写入 `RDATE;VALUE=DATE`。
+  - 寒食节按当年对照表中的「清明」节气日期减 1 个自然日确定。
+- **事件结构与 Apple 日历兼容性**：
+  - 因 Apple 日历（EventKit）对 `RDATE` 系列存在兼容性问题（往往只显示首次日期而忽略后续 `RDATE`），上述 10 项均按每个实际公历日期拆分为**独立全天 `VEVENT`**（共 250 个），每个事件写入当天 `DTSTART;VALUE=DATE` 与次日 `DTEND;VALUE=DATE`，**省略 `RDATE` 和 `RRULE`**。
+  - 加上 16 个无限期公历重复事件（`RRULE`），整份 `festivals.ics` 共包含 **26 个节日名称、266 个唯一 `UID`**。
+  - UID 规则：10 项农历与寒食节的 2026 年首次事件沿用既有 `<slug>@apple-supplementary-festivals.ppdxzz.github.io`；后续每次事件使用 `<slug>-<YYYYMMDD>@apple-supplementary-festivals`，以完整公历日期确保全局唯一并区分同一公历年的两次节日（如 2041 年两次腊八节）。
 
 ## 订阅步骤
 
@@ -102,10 +105,10 @@ https://ppdxzz.github.io/apple-supplementary-festivals/festivals.ics
      TRANSP:TRANSPARENT
      END:VEVENT
      ```
-   - **农历或节气类节日**（使用 `RDATE;VALUE=DATE`）：将覆盖期内首次日期写入 `DTSTART;VALUE=DATE`（`DTEND;VALUE=DATE` 取次日），后续日期按升序逐行写成 `RDATE;VALUE=DATE:YYYYMMDD`。
+   - **农历或节气类节日**（独立全天事件，避免使用 `RDATE`）：按每个实际公历日期单独建一个 `VEVENT`，写入当天 `DTSTART;VALUE=DATE`、次日 `DTEND;VALUE=DATE`，`UID` 使用 `<slug>-<YYYYMMDD>@apple-supplementary-festivals`，省略 `RDATE` 和 `RRULE`。
 3. 字段规范说明：
-   - `UID`：全局唯一且长期固定，修改既有节日内容时请**保留原 UID**，避免订阅端出现重复事件。
-   - `DTSTAMP`：UTC 格式时间戳（`YYYYMMDDTHHMMSSZ`）。
+   - `UID`：全局唯一且长期固定，修改既有节日内容时请**保留原 UID** 并更新 `DTSTAMP` / `LAST-MODIFIED` 修改时间戳，避免订阅端出现重复或未刷新。
+   - `DTSTAMP` / `LAST-MODIFIED`：UTC 格式时间戳（`YYYYMMDDTHHMMSSZ`）。
    - `TRANSP:TRANSPARENT`：标记为“空闲”，省略 `VALARM` 提醒组件。
 4. 提交修改并推送到 `main` 分支，等待 GitHub Pages 自动部署。保持订阅路径 `festivals.ics` 不变，已订阅设备刷新后即可同步。
 
@@ -113,5 +116,11 @@ https://ppdxzz.github.io/apple-supplementary-festivals/festivals.ics
 
 1. 从香港天文台下载延续年份（含衔接前一年，例如 2050 与 2051–2075）的逐年文本对照表 `T{YYYY}c.txt`。
 2. 按相同规则（常规月、跳过闰月、年初承接上年农历月份、寒食节取清明前一日）提取新增公历日期。
-3. 打开 `festivals.ics`，在对应 10 个既有 `VEVENT` 中**保持原 `UID` 和 `DTSTART`/`DTEND` 不变**，在现有 `RDATE;VALUE=DATE` 列表末尾按升序追加新的 `RDATE;VALUE=DATE:YYYYMMDD` 行，并同步更新本文档中的覆盖区间说明。
-4. 提交并推送至 `main` 分支，验证线上 HTTPS 返回与新提交字节一致即可。
+3. 打开 `festivals.ics`，**保持所有既有事件的 `UID` 与日期不变**，为每个新增日期在 `END:VCALENDAR` 之前追加独立全天 `VEVENT`（`UID` 格式为 `<slug>-<YYYYMMDD>@apple-supplementary-festivals`，省略 `RDATE`/`RRULE`），并同步更新本文档中的覆盖区间和事件数量说明。
+4. 提交并推送至 `main` 分支，等待 GitHub Pages 自动部署后执行验收。
+
+### 发布前与线上验收清单
+
+1. **格式与唯一性**：确认 `festivals.ics` 为 UTF-8 无 BOM、严格 CRLF 换行、单行 ≤ 75 字节、无 `METHOD` 与 `RDATE`；所有 `UID` 全局唯一，且无重复的「节日名称 + 日期」组合（当前为 26 个节日名称、266 个唯一 `UID`）。
+2. **线上一致性**：匿名请求正式 HTTPS 订阅地址返回 `HTTP 200`，与发布提交的 `festivals.ics` 逐字节一致。
+3. **日期与设备核对**：核对 2027-01-15 腊八节、2027-01-30 北方小年、2027-01-31 南方小年、2027-04-04 寒食节（清明前一日），以及 2028-01-04、2041-01-10、2041-12-30 腊八节；在 Mac 和 iPhone 刷新现有订阅确认以上日期均正常出现且既有节日无重复。
