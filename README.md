@@ -8,20 +8,54 @@
 https://ppdxzz.github.io/apple-supplementary-festivals/festivals.ics
 ```
 
-## 收录节日清单
+## 收录节日清单（共 26 项）
 
-首版自 2026 年起生效，全部为全天事件，按年自动重复，无截止年份，默认显示为「空闲」且不含提醒。
+全部事件均为**全天事件**、显示为**空闲**（`TRANSP:TRANSPARENT`）且**不含内置提醒**。同一天可以与系统「中国大陆节假日」共存显示，互不干扰。
 
-| 节日名称 | 日期规则 | 首次日期 |
-| --- | --- | --- |
-| 情人节 | 每年 2 月 14 日 | 2026-02-14 |
-| 母亲节 | 每年 5 月第二个星期日 | 2026-05-10 |
-| 父亲节 | 每年 6 月第三个星期日 | 2026-06-21 |
-| 教师节 | 每年 9 月 10 日 | 2026-09-10 |
-| 平安夜 | 每年 12 月 24 日 | 2026-12-24 |
-| 圣诞节 | 每年 12 月 25 日 | 2026-12-25 |
+### 一、公历固定日与浮动星期节日（16 项，2026 年起无限期按年重复）
 
-> 同一天可以同时显示来自「苹果补充节日」与系统「中国大陆节假日」的不同事件（例如 2026 年 2 月 14 日同时显示「情人节」和「春节（班）」），两者相互独立。
+| 节日名称 | 日期规则 | 首次日期 | 重复规则 |
+| --- | --- | --- | --- |
+| 情人节 | 每年 2 月 14 日 | 2026-02-14 | `RRULE:FREQ=YEARLY` |
+| 植树节 | 每年 3 月 12 日 | 2026-03-12 | `RRULE:FREQ=YEARLY` |
+| 愚人节 | 每年 4 月 1 日 | 2026-04-01 | `RRULE:FREQ=YEARLY` |
+| 母亲节 | 每年 5 月第二个星期日 | 2026-05-10 | `RRULE:FREQ=YEARLY;BYMONTH=5;BYDAY=2SU` |
+| 父亲节 | 每年 6 月第三个星期日 | 2026-06-21 | `RRULE:FREQ=YEARLY;BYMONTH=6;BYDAY=3SU` |
+| 日本宣布无条件投降 | 每年 8 月 15 日 | 2026-08-15 | `RRULE:FREQ=YEARLY` |
+| 中国人民抗日战争胜利纪念日 | 每年 9 月 3 日 | 2026-09-03 | `RRULE:FREQ=YEARLY` |
+| 教师节 | 每年 9 月 10 日 | 2026-09-10 | `RRULE:FREQ=YEARLY` |
+| 九一八事变纪念日 | 每年 9 月 18 日 | 2026-09-18 | `RRULE:FREQ=YEARLY` |
+| 烈士纪念日 | 每年 9 月 30 日 | 2026-09-30 | `RRULE:FREQ=YEARLY` |
+| 程序员节 | 每年 10 月 24 日（中国互联网习俗） | 2026-10-24 | `RRULE:FREQ=YEARLY` |
+| 万圣夜 | 每年 10 月 31 日 | 2026-10-31 | `RRULE:FREQ=YEARLY` |
+| 感恩节（美国） | 每年 11 月第四个星期四 | 2026-11-26 | `RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=4TH` |
+| 南京大屠杀死难者国家公祭日 | 每年 12 月 13 日 | 2026-12-13 | `RRULE:FREQ=YEARLY` |
+| 平安夜 | 每年 12 月 24 日 | 2026-12-24 | `RRULE:FREQ=YEARLY` |
+| 圣诞节 | 每年 12 月 25 日 | 2026-12-25 | `RRULE:FREQ=YEARLY` |
+
+### 二、农历节日与寒食节（10 项，覆盖公历 2026-01-01 至 2050-12-31）
+
+| 节日名称 | 日期规则 | 首次日期 | 末次日期 | 覆盖期内次数 |
+| --- | --- | --- | --- | --- |
+| 腊八节 | 农历腊月初八 | 2026-01-26 | 2050-01-01 | 25 次（含 2041-01-10 与 2041-12-30） |
+| 北方小年 | 农历腊月廿三 | 2026-02-10 | 2050-01-16 | 25 次 |
+| 南方小年 | 农历腊月廿四 | 2026-02-11 | 2050-01-17 | 25 次 |
+| 破五 | 农历正月初五 | 2026-02-21 | 2050-01-27 | 25 次 |
+| 龙抬头 | 农历二月初二 | 2026-03-20 | 2050-02-22 | 25 次 |
+| 寒食节 | 当年清明节气（北京时间）前一日 | 2026-04-04 | 2050-04-03 | 25 次 |
+| 上巳节 | 农历三月初三 | 2026-04-19 | 2050-03-25 | 25 次 |
+| 中元节 | 农历七月十五 | 2026-08-27 | 2050-08-31 | 25 次 |
+| 寒衣节 | 农历十月初一 | 2026-11-09 | 2050-11-14 | 25 次 |
+| 下元节 | 农历十月十五 | 2026-11-23 | 2050-11-28 | 25 次 |
+
+#### 农历与寒食节数据来源与口径
+- **覆盖区间**：公历 `2026-01-01` 至 `2050-12-31`。
+- **数据来源**：[香港天文台公历与农历对照表](https://www.hko.gov.hk/sc/gts/time/conversion.htm)（逐年文本对照表 `https://www.hko.gov.hk/tc/gts/time/calendar/text/files/T{YYYY}c.txt`）。
+- **取日口径**：
+  - 农历节日均取**常规月**，遇同名闰月跳过（例如跳过 2042 闰二月初二、2031/2050 闰三月初三、2044 闰七月十五）；
+  - 年初承接上一年末的农历月份，公历同一年内若两次落入目标农历日则完整保留（如 2041 年腊八节为 2041-01-10 与 2041-12-30）；
+  - 寒食节按当年对照表中的「清明」节气日期减 1 个自然日确定；
+  - 上述 10 项各使用 1 个固定 `UID` 的 `VEVENT`，首次日期写入 `DTSTART;VALUE=DATE`，后续日期按升序逐行写入 `RDATE;VALUE=DATE`。
 
 ## 订阅步骤
 
@@ -43,31 +77,41 @@ https://ppdxzz.github.io/apple-supplementary-festivals/festivals.ics
 4. 名称保留或填写 **苹果补充节日**，账户选择 **iCloud**，轻点 **添加**。
 5. 等待同步完成后，在 Mac 的「日历」侧边栏勾选 **苹果补充节日** 即可。
 
-## 添加或修改节日
+### 已订阅用户刷新更新
 
-本项目直接维护静态 iCalendar 文件 `festivals.ics`，由日历客户端根据重复规则自动计算每年日期，无需服务端程序。
+- **Mac**：在「日历」App 按 `Command + R`（或菜单栏 **显示 → 刷新日历**）立即拉取最新订阅。
+- **iPhone**：打开「日历」App → 轻点底部 **日历** → 下拉列表刷新，或等待系统按周期自动同步。
+
+## 维护、添加节日与延长覆盖年份
+
+本项目直接维护静态 iCalendar 文件 `festivals.ics`，无需服务端程序。
 
 ### 添加新节日
 
-1. 编辑仓库根目录下的 `festivals.ics`（保持 **UTF-8 编码** 和 **CRLF (`\r\n`) 换行**）。
-2. 在 `END:VCALENDAR` 之前新增一个 `VEVENT` 块，参考如下模板：
-
-```ics
-BEGIN:VEVENT
-UID:new-festival@apple-supplementary-festivals.ppdxzz.github.io
-DTSTAMP:20261210T024800Z
-DTSTART;VALUE=DATE:20261031
-DTEND;VALUE=DATE:20261101
-RRULE:FREQ=YEARLY
-SUMMARY:万圣夜
-TRANSP:TRANSPARENT
-END:VEVENT
-```
-
+1. 编辑仓库根目录下的 `festivals.ics`（保持 **UTF-8 无 BOM 编码**、**CRLF (`\r\n`) 换行**、单行不超过 75 字节，且顶层不声明 `METHOD:PUBLISH`）。
+2. 在 `END:VCALENDAR` 之前新增一个 `VEVENT` 块：
+   - **公历固定/浮动节日**（使用 `RRULE`）：
+     ```ics
+     BEGIN:VEVENT
+     UID:new-festival@apple-supplementary-festivals.ppdxzz.github.io
+     DTSTAMP:20261210T072800Z
+     DTSTART;VALUE=DATE:20260601
+     DTEND;VALUE=DATE:20260602
+     RRULE:FREQ=YEARLY
+     SUMMARY:示例节日
+     TRANSP:TRANSPARENT
+     END:VEVENT
+     ```
+   - **农历或节气类节日**（使用 `RDATE;VALUE=DATE`）：将覆盖期内首次日期写入 `DTSTART;VALUE=DATE`（`DTEND;VALUE=DATE` 取次日），后续日期按升序逐行写成 `RDATE;VALUE=DATE:YYYYMMDD`。
 3. 字段规范说明：
-   - `UID`：全局唯一且长期固定，修改既有节日内容时请**保留原 UID**，不要更改，以免订阅端产生重复事件。
+   - `UID`：全局唯一且长期固定，修改既有节日内容时请**保留原 UID**，避免订阅端出现重复事件。
    - `DTSTAMP`：UTC 格式时间戳（`YYYYMMDDTHHMMSSZ`）。
-   - `DTSTART;VALUE=DATE` / `DTEND;VALUE=DATE`：全天事件，`DTEND` 取 `DTSTART` 的次日日期。
-   - `RRULE`：固定公历日期用 `FREQ=YEARLY`；按“某月第 N 个星期几”计算的节日可结合 `BYMONTH` 和 `BYDAY`（例如 5 月第二个周日为 `FREQ=YEARLY;BYMONTH=5;BYDAY=2SU`）。
    - `TRANSP:TRANSPARENT`：标记为“空闲”，省略 `VALARM` 提醒组件。
-4. 提交修改并推送到 `main` 分支，等待 GitHub Pages 自动重新部署。保持订阅路径 `festivals.ics` 不变，已订阅设备将在下一次刷新时自动同步变更。
+4. 提交修改并推送到 `main` 分支，等待 GitHub Pages 自动部署。保持订阅路径 `festivals.ics` 不变，已订阅设备刷新后即可同步。
+
+### 延长农历与寒食节覆盖区间（2050 年以后）
+
+1. 从香港天文台下载延续年份（含衔接前一年，例如 2050 与 2051–2075）的逐年文本对照表 `T{YYYY}c.txt`。
+2. 按相同规则（常规月、跳过闰月、年初承接上年农历月份、寒食节取清明前一日）提取新增公历日期。
+3. 打开 `festivals.ics`，在对应 10 个既有 `VEVENT` 中**保持原 `UID` 和 `DTSTART`/`DTEND` 不变**，在现有 `RDATE;VALUE=DATE` 列表末尾按升序追加新的 `RDATE;VALUE=DATE:YYYYMMDD` 行，并同步更新本文档中的覆盖区间说明。
+4. 提交并推送至 `main` 分支，验证线上 HTTPS 返回与新提交字节一致即可。
